@@ -211,8 +211,8 @@ def start_course_sniper():
     
     #region Random Variables
     params = {
-        'year': '2026',
-        'term': '9',
+        'year': '2027',
+        'term': '1',
         'campus': 'NB',}
 
     api_ping_count = 0

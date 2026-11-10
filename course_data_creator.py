@@ -3,11 +3,13 @@
 
 
 import os
+from turtle import reset
 import requests
 import time
 import sqlite3
 import random
 
+reset_database = False
 
 os.system("cls")
 
@@ -324,7 +326,7 @@ def main():
         }
 
     params = {
-        'semester': '12027',
+        'semester': '02027', # might need to change btw
         'campus': 'NB',
         'levelOfStudy': 'U',
         'subject': '332',
@@ -506,7 +508,8 @@ def main():
     counted_sections = 0
 
     # Reset the database once before downloading subjects.
-    initialize_course_database()
+    if reset_database:
+        initialize_course_database()
 
     for position, subject_number in enumerate(
         subject_numbers

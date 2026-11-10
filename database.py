@@ -13,6 +13,17 @@ SELECT * FROM subscriptions;
 """
 
 
+"""
+How to clear the database: (for clearing database at the end of the sem)
+
+UPDATE subscriptions
+SET section_index = '',
+    notified_sections = '';
+
+SELECT * FROM subscriptions;
+
+"""
+
 
 
 # ---------------------------------------------------------
