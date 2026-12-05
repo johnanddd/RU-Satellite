@@ -2,6 +2,8 @@ import os
 import sqlite3
 from pathlib import Path
 from email_services import send_welcome_email
+from contextlib import closing
+
 
 """
 How to display in Render's Shell:
@@ -57,7 +59,7 @@ def create_database():
     section_index stores sections still waiting for an alert.
     notified_sections stores sections that already triggered an alert.
     """
-    with sqlite3.connect(DATABASE_NAME) as connection:
+    with closing(sqlite3.connect(DATABASE_NAME)) as connection:
         cursor = connection.cursor()
 
         cursor.execute(
@@ -92,18 +94,12 @@ def get_subscriptions():
     )
     """
     try:
-        with sqlite3.connect(DATABASE_NAME) as connection:
+        with closing(sqlite3.connect(DATABASE_NAME)) as connection:
             cursor = connection.cursor()
 
             cursor.execute(
                 """
-                SELECT
-                    id,
-                    email,
-                    section_index,
-                    notified_sections
-                FROM subscriptions
-                ORDER BY id ASC
+                SELECT * FROM subscriptions ORDER BY id ASC;
                 """
             )
 
@@ -126,7 +122,7 @@ def get_subscription_by_email(email):
     email = email.strip().lower()
 
     try:
-        with sqlite3.connect(DATABASE_NAME) as connection:
+        with closing(sqlite3.connect(DATABASE_NAME)) as connection:
             cursor = connection.cursor()
 
             cursor.execute(
@@ -179,14 +175,9 @@ def add_subscription(
         existing = get_subscription_by_email(email)
 
         if existing:
-            edit_subscription(
-                email,
-                section_index,
-                notified_sections,
-            )
-            return True
+            return edit_subscription(email, section_index, notified_sections)
 
-        with sqlite3.connect(DATABASE_NAME) as connection:
+        with closing(sqlite3.connect(DATABASE_NAME)) as connection:
             cursor = connection.cursor()
 
             cursor.execute(
@@ -234,7 +225,7 @@ def edit_subscription(
     email = email.strip().lower()
 
     try:
-        with sqlite3.connect(DATABASE_NAME) as connection:
+        with closing(sqlite3.connect(DATABASE_NAME)) as connection:
             cursor = connection.cursor()
 
             cursor.execute(
@@ -271,7 +262,7 @@ def delete_subscription(email):
     email = email.strip().lower()
 
     try:
-        with sqlite3.connect(DATABASE_NAME) as connection:
+        with closing(sqlite3.connect(DATABASE_NAME)) as connection:
             cursor = connection.cursor()
 
             cursor.execute(
@@ -338,7 +329,7 @@ def remove_duplicate_emails():
         accounts[email]["notified"].extend(notified)
 
     try:
-        with sqlite3.connect(DATABASE_NAME) as connection:
+        with closing(sqlite3.connect(DATABASE_NAME)) as connection:
             cursor = connection.cursor()
 
             for email, account in accounts.items():

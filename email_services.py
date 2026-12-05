@@ -92,8 +92,8 @@ def send_course_open_email(email: str, section_index: str):
 
             <p>
                 <strong>REGISTER HERE:</strong><br>
-                <a href="https://sims.rutgers.edu/webreg/editSchedule.htm?login=cas&semesterSelection=92026&indexList={section_index}" target="_blank">
-                    https://sims.rutgers.edu/webreg/editSchedule.htm?login=cas&semesterSelection=92026&indexList={section_index}
+                <a href="https://sims.rutgers.edu/webreg/editSchedule.htm?login=cas&semesterSelection=12027&indexList={section_index}" target="_blank">
+                    https://sims.rutgers.edu/webreg/editSchedule.htm?login=cas&semesterSelection=12027&indexList={section_index}
                 </a>
 
                 <br><br>

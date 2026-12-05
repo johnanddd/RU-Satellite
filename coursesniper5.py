@@ -289,6 +289,3 @@ def start_course_sniper():
 if __name__ == "__main__":
     start_course_sniper()
 
-
-
-
