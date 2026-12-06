@@ -9,7 +9,6 @@ import time
 import sqlite3
 import random
 
-reset_database = False
 
 os.system("cls")
 
@@ -274,37 +273,46 @@ def display_section_info(section_entered):
     print(f"Instructor(s): {instructors}")
 
 
-# Note that we convert bash to curl for cookies
+reset_database = True
+
+# how to access: fn + f12 on csp, then copy Fetch command and copy as Bash
+# Note that we then convert bash to curl for cookies
 # use https://curlconverter.com/
+
 def main():
 
     cookies = {
-    'JSESSIONID': 'E0B1D8A1D55E52625D6FF67901FF8FD1.jvm1-tc8',
+    'JSESSIONID': 'A0E9D13858A5CFC7F13F918FE33A0882.jvm1-tc8',
     'fpestid': 'jGssuSlVsT_yGQU2pVkQ8-gvqqr0zX9OY26bA2yHBa52wuk96tqK-_PMMs4TP6RBDr08ZQ',
     'BCSessionID': '6b49e930-fbcf-4900-afa5-dafd816fa957',
     '_ga_NQ7HLJ30E3': 'GS2.1.s1788278926$o1$g0$t1788278932$j54$l0$h0',
     '_gcl_au': '1.1.436112212.1790711593',
     '_ga_BP2QLK56N3': 'GS2.1.s1790711647$o1$g1$t1790711669$j38$l0$h0',
     '_ga_287D0ZK0WR': 'GS2.2.s1791570451$o1$g0$t1791570451$j60$l0$h0',
-    '_ga_0Y72NY5FWW': 'GS2.1.s1791815721$o2$g1$t1791815734$j47$l0$h0',
-    '_ga_X0KVTZTCGR': 'GS2.1.s1791815721$o2$g1$t1791815734$j47$l0$h0',
-    '_ga_DVCN4VQT8D': 'GS2.1.s1791829031$o1$g1$t1791830267$j11$l0$h0',
     '_ga_F78K85ZPMG': 'GS2.1.s1791830269$o1$g1$t1791831660$j60$l0$h0',
     '_ga_322KQSFXHK': 'GS2.1.s1792032436$o1$g1$t1792032497$j60$l0$h0',
     '_ga_LGEQN89JC7': 'GS2.1.s1792175221$o1$g0$t1792175225$j56$l0$h0',
     '_ga_M6FS8HG1PG': 'GS2.1.s1792348401$o4$g0$t1792348403$j58$l0$h0',
-    '_ga_KMRD2XMMJR': 'GS2.1.s1792521587$o2$g0$t1792521589$j58$l0$h0',
-    '_clck': '1n6ud3q%5E2%5Egao%5E0%5E2435',
     '_ga_36BMR3ZE98': 'GS2.1.s1793194295$o2$g1$t1793194375$j60$l0$h0',
     '_ga_EVHZ2DN4EF': 'GS2.1.s1793194295$o2$g1$t1793194375$j60$l0$h0',
     '_ga_B6BCKQE1XW': 'GS2.1.s1793492830$o3$g1$t1793492847$j43$l0$h0',
-    'cf_clearance': 'Cm1fM2V7v86LvIWICKFrYl9iWzqNFlZhMcwzlT6wzlppf5VaTQ_rucYl638l-WHdHHOrNSH3uS-IxCglCyg_7eiYOjX6IWuQ3-e1owzu8DQvzTwSTMThwqZEJFvtBPt3Aa-jQLOJjoviezyfGNyXif-yxR-hEePHG-iZVtuQ8Cp1Q9o5-syAlq3JqYQvDWsjmNeA-VVqVxqfztn3h7SiAsPZAcCh7iPyuylrjITnYjR66nZ9ppYrWa7AhluuGXW1wP68NZyZbA8rVkg_axvhW4p63hGtT6F0VztT5hF1qzk6hiCr2g',
-    'EssUserTrk': 'fd6bdb4a.65fc77b5d1313',
-    'sims-webreg': '1173101996.20480.0000',
-    'sims-csp': '1139547564.20480.0000',
-    '_ga_0335RGQXJE': 'GS2.1.s1794233750$o22$g0$t1794233750$j60$l0$h0',
+    '_ga_N90882N2TY': 'GS2.1.s1794537181$o1$g1$t1794537200$j41$l0$h0',
+    '_ga_QNY9B4GYMW': 'GS2.1.s1794711886$o4$g0$t1794711886$j60$l0$h0',
+    '_ga_0Y72NY5FWW': 'GS2.1.s1795123831$o3$g1$t1795123911$j52$l0$h0',
+    '_ga_X0KVTZTCGR': 'GS2.1.s1795123831$o3$g1$t1795123911$j52$l0$h0',
+    '_ga_KMRD2XMMJR': 'GS2.1.s1795399842$o5$g0$t1795399842$j60$l0$h0',
+    '_ga_TQZDBHW7YF': 'GS2.1.s1795625713$o1$g0$t1795625713$j60$l0$h0',
+    '_uetvid': 'fb56f490e8f011f1be68b1010951e6bc',
+    '_clck': '1n6ud3q%5E2%5Egbg%5E0%5E2435',
+    '_fbp': 'fb.1.1795625713419.145102357632223126',
+    '_ga_6YFRMM93VL': 'GS2.1.s1795625712$o1$g1$t1795625713$j59$l0$h0',
+    '_ga_DVCN4VQT8D': 'GS2.1.s1795625716$o3$g0$t1795625719$j57$l0$h0',
+    'cf_clearance': 'Ch1-R6tg5owT1MMfpfiyO3n_HMMo9IG5QdjVVYhZnuFuvaMwxgS4aisCpz-wVqdRIJ3snMWqTHSWy1IC5ftcfVfonpFNT0ffADPRwHZ3qmSVw5EeCWn_5_wN98DY9aqK_4X7I2HuGRuix_qXMCaSQZ1-YeaOU2HbHIwdqwxzv6jZlLugFtVfWIJ5SxOxUJzQOZ_387ALwcDMlBqrBSfi-_grjLlh6OAc0Nv0i6npY_xcHzWjrZMTapI69yWzGJEJrioSHp0N6PsDVGS5p0WcqHJpNvbK5pMOt2fyrQ7bh6b-kP9O6mc',
+    'EssUserTrk': '9fe87244.661ad910a6981',
     '_ga': 'GA1.1.157568130.1786837935',
-    '_ga_QNY9B4GYMW': 'GS2.1.s1794325312$o2$g0$t1794325312$j60$l0$h0',
+    '_ga_0335RGQXJE': 'GS2.1.s1796450079$o30$g0$t1796451340$j60$l0$h0',
+    'sims-webreg': '1139547564.20480.0000',
+    'sims-csp': '1173101996.20480.0000',
     }
 
     headers = {
@@ -326,7 +334,7 @@ def main():
         }
 
     params = {
-        'semester': '02027', # might need to change btw
+        'semester': '12027', # might need to change btw
         'campus': 'NB',
         'levelOfStudy': 'U',
         'subject': '332',
